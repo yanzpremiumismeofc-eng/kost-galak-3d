@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: kost-galak-3d-relay
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-backend.txt
+    startCommand: uvicorn relay:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: TIKTOK_USERNAME
+        value: "@alvn.xd"
+      - key: CONTROL_TOKEN
+        sync: false
